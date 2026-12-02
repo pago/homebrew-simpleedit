@@ -6,9 +6,9 @@ cask "simpleedit" do
   # Intel value is deliberately empty rather than "x86_64".
   arch arm: "-arm64", intel: ""
 
-  version "0.33.0"
-  sha256 arm:   "7d74f94e364d4cf3f7505a1485c4ded9527ed4238496f5e4eeb3a7c54ab20112",
-         intel: "cda1fa40eca9dfc0a8b39d0bed96603c43998d9d513dcabb77a250796938d263"
+  version "0.34.0"
+  sha256 arm:   "bdd95c992cf7282849782ca07621b8126007db7dc9c641832873e8c428fc7101",
+         intel: "5da7266d993c1e282c63113adeaa8d64c5aacf1bb74fbab1f82784a2b9467bd8"
 
   url "https://github.com/pago/simpleedit-releases/releases/download/v#{version}/SimpleEdit-#{version}#{arch}.dmg"
   name "SimpleEdit"
@@ -26,6 +26,10 @@ cask "simpleedit" do
   depends_on macos: :ventura
 
   app "SimpleEdit.app"
+
+  # The bundled wrapper runs the app's own Node, so `simpleedit` works on PATH
+  # without a separate Node install.
+  binary "#{appdir}/SimpleEdit.app/Contents/Resources/bin/simpleedit"
 
   # SimpleEdit is ad-hoc signed (scripts/mac-adhoc-sign.cjs) but not notarized,
   # so macOS blocks a quarantined copy on first launch and sends the user to
