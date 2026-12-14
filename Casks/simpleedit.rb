@@ -6,9 +6,9 @@ cask "simpleedit" do
   # Intel value is deliberately empty rather than "x86_64".
   arch arm: "-arm64", intel: ""
 
-  version "0.35.0"
-  sha256 arm:   "2db195d2d8e61a28ffb6d6544dfb0aa1cba8caa2fdf1d1126475612928c5a690",
-         intel: "d5cb1c98226381b9f6d7d02a9ef2a011247ed289a29900b563d47680ae0a8f2d"
+  version "0.35.1"
+  sha256 arm:   "44631417667176f07a2a1814f2c56a9af0203f8a3c199e6a53da3d327d5a1788",
+         intel: "c8b96d07477df042700f73fb5013e7a6061b71f382efe7d007b05c27105fafb2"
 
   url "https://github.com/pago/simpleedit-releases/releases/download/v#{version}/SimpleEdit-#{version}#{arch}.dmg"
   name "SimpleEdit"
