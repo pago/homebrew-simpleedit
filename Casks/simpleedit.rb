@@ -6,9 +6,9 @@ cask "simpleedit" do
   # Intel value is deliberately empty rather than "x86_64".
   arch arm: "-arm64", intel: ""
 
-  version "0.34.0"
-  sha256 arm:   "bdd95c992cf7282849782ca07621b8126007db7dc9c641832873e8c428fc7101",
-         intel: "5da7266d993c1e282c63113adeaa8d64c5aacf1bb74fbab1f82784a2b9467bd8"
+  version "0.35.0"
+  sha256 arm:   "2db195d2d8e61a28ffb6d6544dfb0aa1cba8caa2fdf1d1126475612928c5a690",
+         intel: "d5cb1c98226381b9f6d7d02a9ef2a011247ed289a29900b563d47680ae0a8f2d"
 
   url "https://github.com/pago/simpleedit-releases/releases/download/v#{version}/SimpleEdit-#{version}#{arch}.dmg"
   name "SimpleEdit"
@@ -31,7 +31,7 @@ cask "simpleedit" do
   # without a separate Node install.
   binary "#{appdir}/SimpleEdit.app/Contents/Resources/bin/simpleedit"
 
-  # SimpleEdit is ad-hoc signed (scripts/mac-adhoc-sign.cjs) but not notarized,
+  # SimpleEdit is signed by scripts/mac-sign.cjs (a stable self-signed certificate when configured, else ad-hoc) but not notarized,
   # so macOS blocks a quarantined copy on first launch and sends the user to
   # System Settings. Clearing the flag here is what keeps `brew install` a
   # single step. Runs after the app stanza has moved the bundle into appdir.
